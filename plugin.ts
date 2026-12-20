@@ -4,36 +4,28 @@ function init() {
   console.log("[dub-count-badge] loaded");
 
   $ui.register((ctx) => {
-    async function run() {
-      // 1. Try finding the streaming toolbar (where "AnimeX" and "Switch to subs" live)
-      const allButtons = await ctx.dom.queryAll("button");
-      for (const btn of allButtons) {
-        const text = (await btn.textContent()) || "";
-        if (text.includes("Switch to subs")) {
-          const existing = await btn.query(".dub-provider-tick");
-          if (!existing) {
-            await btn.append(
-              `<span class="dub-provider-tick" style="color:#34d399;margin-left:6px;font-weight:700;">✓</span>`
-            );
-          }
-          break;
+    console.log("[dub-count-badge] ui registered", Object.keys(ctx || {}));
+
+    // Test browser/portal DOM directly outside #plugin-dom-container
+    try {
+      const doc = (globalThis as any).document;
+      if (doc) {
+        const btns = Array.from(doc.querySelectorAll("button")) as any[];
+        const target = btns.find((b) => (b.textContent || "").includes("Switch to subs"));
+        console.log("[dub-count-badge] doc buttons:", btns.length, "found:", Boolean(target));
+        if (target && !target.querySelector(".dub-provider-tick")) {
+          const tick = doc.createElement("span");
+          tick.className = "dub-provider-tick";
+          tick.textContent = " ✓";
+          tick.style.color = "#34d399";
+          tick.style.fontWeight = "700";
+          target.appendChild(tick);
         }
+      } else {
+        console.log("[dub-count-badge] no global document");
       }
-
-      // 2. Check if the placeholder dub endpoint responds from Seanime's network sandbox
-      try {
-        const res = await fetch("https://api.mydublist.com/v1/anime/mal/1");
-        console.log("[dub-count-badge] api status:", res.status);
-      } catch (err) {
-        console.log("[dub-count-badge] api error:", String(err));
-      }
+    } catch (e) {
+      console.log("[dub-count-badge] doc error:", String(e));
     }
-
-    ctx.screen.onNavigate(async () => {
-      await $sleep(600);
-      await run();
-    });
-
-    run();
   });
 }
