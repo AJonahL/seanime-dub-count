@@ -4,7 +4,6 @@
   "description": "Adds a top-left dubbed episode count badge on anime cards and a checkmark when the active online streaming provider has the dub.",
   "manifestURI": "https://raw.githubusercontent.com/YOUR_USERNAME/seanime-dub-count/main/manifest.json",
   "version": "1.0.0",
-  "isDevelopment": true,
   "author": "You",
   "type": "plugin",
   "language": "typescript",
