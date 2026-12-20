@@ -1,0 +1,28 @@
+{
+  "id": "dub-count-badge",
+  "name": "Dub Count & Provider Tick",
+  "description": "Adds a top-left dubbed episode count badge on anime cards and a checkmark when the active online streaming provider has the dub.",
+  "manifestURI": "https://raw.githubusercontent.com/YOUR_USERNAME/seanime-dub-count/main/manifest.json",
+  "version": "1.0.0",
+  "isDevelopment": true,
+  "author": "You",
+  "type": "plugin",
+  "language": "typescript",
+  "lang": "multi",
+  "icon": "",
+  "payloadURI": "D:/dub-count-badge/plugin.ts",
+  "plugin": {
+    "version": "1",
+    "permissions": {
+      "scopes": ["network", "dom"],
+      "allow": {
+        "networkAccess": {
+          "allowedDomains": [
+            "api.mydublist.com",
+            "api.ani.zip"
+          ]
+        }
+      }
+    }
+  }
+}
